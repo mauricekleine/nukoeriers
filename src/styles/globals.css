@@ -331,9 +331,29 @@ fieldset[disabled] .navbar-purple .btn-link:focus {
 footer {
   width: 100%;
   background-color: #392C7C;
+  border-top: 1px solid rgba(255, 255, 245, 0.16);
   text-align: center;
   font-size: 14px;
-  padding: 5px;
+  padding: 20px 15px;
+}
+.footer-wolkie {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #FFFFF5;
+  text-decoration: none;
+}
+.footer-wolkie svg {
+  flex: none;
+}
+.footer-wolkie span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.footer-wolkie:hover,
+.footer-wolkie:focus {
+  color: #A1C324;
+  text-decoration: none;
 }
 input.parsley-success,
 select.parsley-success,
