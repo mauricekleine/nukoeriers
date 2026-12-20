@@ -2,31 +2,19 @@
 
 [![Hosted on Wolkie](https://wolkie.app/badge.svg)](https://wolkie.app)
 
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+[NU Koeriers Hoogeveen](https://nukoeriers.nl/) is one Dutch page served from `public/` with no package installation or build step. Edit `public/index.html` for text and contact details, and `public/styles.css` for layout. Keep the four telephone links in sync.
 
-## Getting Started
+## Preview
 
-First, run the development server:
+Open `public/index.html` directly in a browser. Check both phone and desktop widths. Follow all four navigation links and check the phone and email destinations without placing a call or sending mail.
 
-```bash
-npm run dev
-# or
-yarn dev
+## Release
+
+Wolkie reads `wolkie.toml` and serves only `public/`. From a clean checkout of the reviewed, merged revision, run the following for an authorized production release.
+
+```sh
+wolkie status --app nukoeriers
+wolkie deploy . --app nukoeriers --workspace mauricekleine
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Hosting
-
-Hosted on [Wolkie](https://wolkie.app) at [nukoeriers.nl](https://nukoeriers.nl).
+Record the previous live deployment ID before deploying. Check the homepage on `nukoeriers.nl`, `www.nukoeriers.nl` and `nukoeriers.wolkie.dev`. Verify images, navigation and contact links, and confirm missing paths return 404. To restore the previous release, use `wolkie rollback --app nukoeriers --to <previous-deploy-id>`.

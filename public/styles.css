@@ -1,0 +1,219 @@
+:root {
+  --purple: #392c7c;
+  --lime: #a1c324;
+  --cream: #fffff5;
+  scroll-padding-top: 6.5rem;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: #242331;
+  font: 1rem/1.6 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.wrap {
+  width: min(91%, 71rem);
+  margin-inline: auto;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: .2em;
+}
+
+a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+img { display: block; }
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--cream);
+  color: var(--purple);
+  border-bottom: 1px solid #392c7c22;
+}
+
+.bar, nav, .logos {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.bar { padding-block: .5rem; }
+nav { margin-left: auto; }
+
+nav a {
+  padding-block: .65rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+nav a:hover { text-decoration: underline; }
+
+.call {
+  display: inline-block;
+  padding: .65rem 1rem;
+  border-radius: .35rem;
+  color: var(--purple);
+  background: var(--lime);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.call:hover, .call:focus-visible { background: #c3e646; }
+.photo .call:focus-visible { outline-color: white; }
+
+section { padding-block: clamp(2.5rem, 5vw, 4rem); }
+
+h1, h2 {
+  margin: 0;
+  line-height: 1.15;
+  letter-spacing: -.03em;
+}
+
+h2 {
+  font-size: clamp(2rem, 3vw, 2.5rem);
+  text-align: center;
+}
+
+.photo {
+  padding-block: clamp(3rem, 7vw, 6rem);
+  color: var(--cream);
+  background: #142031 center / cover no-repeat;
+  font-size: 1.125rem;
+}
+
+.intro {
+  --image: url("images/auto-1920.webp");
+  background-image: linear-gradient(90deg, #0b1524ed, #0b1524aa 43%, #0b152411 85%), var(--image);
+  background-position: center 38%;
+}
+
+#wagenpark {
+  --image: url("images/wagenpark-1920.webp");
+  background-image: linear-gradient(#0b1524b8, #0b1524b8), var(--image);
+  text-align: center;
+}
+
+h1, .photo h2, #contact h2 {
+  color: #c3e646;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0 1.75rem;
+}
+
+li {
+  padding-left: 1.5em;
+  text-indent: -1.5em;
+  margin-block: .3rem;
+}
+
+li::before {
+  content: "✓" / "";
+  display: inline-block;
+  width: 1.5em;
+  text-indent: 0;
+  text-align: left;
+  color: #c3e646;
+  font-weight: bold;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.columns svg {
+  display: block;
+  width: 3.75rem;
+  margin: 0 auto 1rem;
+  stroke: var(--purple);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  fill: none;
+}
+
+.columns p { margin: 0; }
+
+.logos {
+  justify-content: center;
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+  margin-top: 2rem;
+}
+
+.logos img {
+  width: auto;
+  height: clamp(2rem, 5vw, 3.5rem);
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.logos .square { height: 7rem; }
+
+#contact, footer {
+  background: var(--purple);
+  color: var(--cream);
+}
+
+#contact h2 { text-align: left; }
+#contact p { margin-bottom: 0; }
+
+address {
+  margin-top: 1.5rem;
+  font-size: 1.125rem;
+  font-style: normal;
+}
+
+address a {
+  display: block;
+  width: fit-content;
+  padding-block: .45rem;
+  color: #c3e646;
+}
+
+address a:first-of-type { margin-top: .75rem; }
+
+footer {
+  padding: 1.25rem;
+  text-align: center;
+  border-top: 1px solid #ffffff40;
+  font-size: .9rem;
+}
+
+footer svg { margin-right: .25rem; }
+
+@media (max-width: 54rem) {
+  :root { scroll-padding-top: 8.5rem; }
+  .bar, nav { justify-content: space-between; gap: 0 .4rem; }
+  .bar { padding-bottom: 0; }
+  .bar img { width: 4rem; height: auto; }
+  .bar .call { font-size: .9rem; padding-inline: .65rem; }
+  nav { width: 100%; font-size: clamp(.8rem, 3.6vw, 1rem); }
+  .columns { grid-template-columns: 1fr; max-width: 38rem; margin-inline: auto; }
+  .intro {
+    --image: url("images/auto-800.webp");
+    background-image: linear-gradient(#0b1524bf, #0b1524bf), var(--image);
+  }
+  #wagenpark { --image: url("images/wagenpark-800.webp"); }
+  .photo { font-size: 1rem; }
+}
+
+@media (max-height: 32rem), (max-width: 22rem) {
+  :root { scroll-padding-top: 0; }
+  header { position: static; }
+}
